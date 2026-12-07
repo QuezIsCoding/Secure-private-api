@@ -1,0 +1,20 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "Statement1",
+            "Effect": "Deny",
+            "Principal": "*",
+            "Action": [
+                "s3:GetObject",
+                "s3:PutObject"
+            ],
+            "Resource": "arn:aws:s3:::secure-api-oreo-data/*",
+            "Condition": {
+                "StringNotEquals": {
+                    "aws:SourceVpce": "vpce-0f80dd2840b9103e8"
+                }
+            }
+        }
+    ]
+}
